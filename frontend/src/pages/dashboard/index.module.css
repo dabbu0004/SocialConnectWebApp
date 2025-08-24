@@ -1,0 +1,224 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    /* ✅ Changed: Use the full width for better alignment */
+    width: 100%; 
+    align-items: center; /* ✅ Changed: Center the content */
+}
+
+.scrollComponent {
+    display: flex;
+    justify-content: center;
+    width: 100%; /* Ensure it takes full width */
+}
+
+.createPostContainer {
+    display: flex;
+    height: 10svh;
+    width: 70%;
+    padding-inline: 0.8rem;
+    gap: 1.3rem;
+    position: relative;
+    align-items: center;
+    background: rgb(207, 238, 241);
+    border-radius: 20px;
+    margin-bottom: 1.5rem; /* Add some space below */
+    
+}
+
+.userProfile {
+    border-radius: 100%;
+    height: 70%;
+}
+
+.createPostContainer > textarea {
+    width: 100%;
+}
+
+.textAreaOfContent {
+    width: 80%;
+    height: 70%;
+    border: 1px solid silver;
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding-inline: 1.2rem;
+    padding-block: 0.8rem;
+    outline: none;
+}
+
+.Fab {
+    background: rgb(137, 231, 247);
+    border-radius: 100%;
+    justify-content: center;
+    display: flex;
+}
+
+.Fab > svg {
+    width: fit-content;
+    height: 40px;
+    color: white;
+}
+
+.uploadButton {
+    position: absolute;
+    right: 0;
+    bottom: -35%;
+    background: rgb(2, 93, 158);
+    color: white;
+    border-radius: 10px;
+    padding-inline: 1.2rem;
+    padding-block: 0.8rem;
+    cursor: pointer;
+}
+
+.postsContainer {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Add space between posts */
+   
+}
+
+.singleCard {
+    
+    margin-top: 0.5rem;
+    display: flex;
+   margin-bottom: 2rem;
+    box-shadow: 10px 10px 10px 0px rgba(0, 0, 0, 0.178);
+    
+  
+    width: 100%; /* ✅ FIX: Make card take full width of its parent */
+    background-color: rgba(239, 92, 210, 0.46);  /* Moved from child for consistency */
+    border-radius: 15px; /* Optional: for rounded corners */
+    overflow: hidden; /* Important for containing children */
+  
+}
+
+.singleCard_profileContainer {
+    display: flex;
+    width: 100%; /* ✅ FIX: Ensure this container also takes full width */
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    
+}
+
+.final {
+    display: flex;
+    align-items: flex-start;
+    width: 100%; /* ✅ FIX: Make the container of image and text take full width */
+    gap: 1rem;
+}
+
+.userProfiles {
+    height: 4rem; /* Adjusted for better proportion */
+    width: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    
+}
+
+/* ❗️ MOST IMPORTANT FIX IS HERE ❗️ */
+.card {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* ✅ FIX: Tells this div to take all available space */
+    min-width: 0; /* ✅ FIX: Allows the element to shrink and prevents its content from overflowing */
+}
+
+.singleCard_image {
+    width: 100%;
+    padding-top: 0.6rem;
+    height: fit-content;
+    overflow: hidden;
+}
+
+.singleCard_image > img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px;
+}
+.optionsContainer {
+  display: flex;
+  height: 20%;
+  width: 100%;
+  justify-content: space-between;
+}
+.singleOption__optionsContainer{
+    display: flex; 
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+
+}
+.singleOption__optionsContainer > svg {
+  height: 100%;
+  width:8%;
+  min-width: 1rem;
+}
+
+.commentsContainer {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+/* .allCommentsContainer {
+  min-width: 40svh;
+    height: 80vh;
+    background: white;
+    border-radius: 10px;
+    position: relative;
+    padding: 1.4rem;
+} */
+ .allCommentsContainer {
+  min-width: 40svh;
+  height: 80vh;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* comments on top, input at bottom */
+  padding: 1.4rem;
+}
+
+.postCommentContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.postCommentContainer > input {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid silver;
+  background-color: rgb(228, 228, 228);
+  border-radius: 10px;
+}
+
+.postCommentContainer__commentBtn {
+  padding: 0.8rem 1.4rem;
+  background: rgb(113, 136, 189);
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap; /* stops wrapping when zoomed */
+}
+
+@media screen and (max-width: 600px) {
+  .allCommentsContainer {
+    width: 90%;
+  }
+}

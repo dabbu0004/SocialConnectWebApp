@@ -1,0 +1,112 @@
+.container {
+  font-family: "Poppins";
+  padding: 1.2rem;
+}
+
+.mainContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  padding-inline: 2rem;
+  height: 80vh;
+}
+
+/* Left Section with Fade Text Effect */
+.mainContainer_left {
+  flex: 0.5;
+  animation: fadeSlide 1s ease-in-out;
+}
+
+.mainContainer_left > p:nth-child(1) {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, black 80%, transparent 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mainContainer_left > p:nth-child(2) {
+  color: #4d4d4d;
+  font-size: 1.6rem;
+  background: linear-gradient(to right, #4d4d4d 85%, transparent 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Right Section */
+.mainContainer_right {
+  flex: 0.5;
+  animation: fadeSlideRight 1s ease-in-out;
+}
+
+/* Join Button Styling */
+.buttonJoin {
+  display: inline-block;
+  background: #66c0ce; /* Tailwind blue-500 */
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-color:#4d4d4d;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.buttonJoin:hover {
+  background: #66c0ce; /* Tailwind blue-600 */
+  box-shadow: 0px 6px 15px rgba(32, 81, 187, 0.4);
+  transform: translateY(-2px);
+}
+
+.buttonJoin:active {
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0px 3px 8px rgba(37, 99, 235, 0.4);
+}
+
+/* Animations */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .mainContainer {
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 1.3rem;
+  }
+
+  .mainContainer__left {
+    flex: 1;
+    padding-top: 1.5rem;
+  }
+
+  .mainContainer__right {
+    flex: 1;
+  }
+
+  .mainContainer__right img {
+    width: 100%;
+  }
+}

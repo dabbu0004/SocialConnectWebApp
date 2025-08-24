@@ -1,0 +1,79 @@
+POST http://localhost:9090/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "demo1",
+  "username": "demo1",
+  "email": "demo1@gmail.com",
+  "password": "demo1"
+  
+  
+}
+# POST http://localhost:9090/register HTTP/1.1
+# Content-Type: application/json
+
+# {
+#   "name": "demo",
+#   "username": "demo",
+#   "email": "demo@gmail.com",
+#   "password": "demo@123"
+  
+  
+# }
+###
+POST http://localhost:9090/login HTTP/1.1
+Content-Type: application/json
+
+{  
+   "email": "demo1@gmail.com",
+ "password": "demo1"
+ 
+}
+# ###
+# POST http://localhost:9090/login HTTP/1.1
+# Content-Type: application/json
+
+# {  
+#    "email": "hero1@gmail.com",
+#  "password": "hero1@123"
+ 
+# }
+###
+GET  http://localhost:9090/get_user_and_profile HTTP/1.1
+Content-Type: application/json
+
+{
+  "token": "81242f05050eb8df45122e5d11047413a50a7c8e7af7bfda27d2147f4d7d79e9"
+
+}
+###
+GET http://localhost:9090/get_user_and_profile?token=81242f05050eb8df45122e5d11047413a50a7c8e7af7bfda27d2147f4d7d79e9 HTTP/1.1
+###
+
+POST http://localhost:9090/update_profile_data HTTP/1.1
+Content-Type: application/json
+
+{
+  "token": "359f49f8edc30f45bd8c6de66c08d7d8e0255fb9c41066d2c69b15dbd36e8055",
+  "bio": "hey I am demo1 , nice to meet you ",
+  "currentPost": "Software Engineer",
+  "pastWork": [
+    {
+      "company": "Googgle",
+      "position": "Software Engineer",
+      "years": "2+"
+    }
+  ],
+  "education": [
+    {
+      "school": "MIT",
+      "degree": "B.Tech",
+      "fieldOfStudy": "Computer Science",
+      "years": "2015-2019"
+    }
+  ]
+}
+###
+GET  http://localhost:9090/get_all_users
+
+
